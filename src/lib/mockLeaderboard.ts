@@ -5,7 +5,7 @@ export const mockEventMeta: EventMeta = {
   eventName: 'Lagos Gala Night 2026',
   tagline: 'The night belongs to the bold.',
   eventEndTime: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
-  promoImageUrl: '/Intro-banner.png',
+  promoImageUrl: '/Intro%20banner.png',
 }
 
 export const mockRankings: RankEntry[] = [
