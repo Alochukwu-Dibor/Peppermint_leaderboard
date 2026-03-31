@@ -1,8 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
-};
+  // Allow ngrok and other tunnel domains to serve the app
+  allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok.io', '*.ngrok.dev'],
+}
 
-export default nextConfig;
+export default nextConfig
