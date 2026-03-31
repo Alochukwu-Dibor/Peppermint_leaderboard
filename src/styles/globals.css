@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-primary: #2D1D82;
+  --color-primary-dark: #1C1152;
+  --color-primary-light: #3D2AA0;
+  --color-gold: #FCCD65;
+  --color-green: #439373;
+  --color-accent: #D45500;
+  --color-accent-light: #FF802B;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: rgba(255, 255, 255, 0.55);
+  --color-text-muted: rgba(255, 255, 255, 0.25);
+  --color-surface-card: rgba(255, 255, 255, 0.05);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-rank-up: #439373;
+  --color-rank-down: #D45500;
+  --font-family: 'Inter Display', sans-serif;
+  --text-display: 48px;
+  --text-hero: 32px;
+  --text-title: 24px;
+  --text-large: 20px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-xs: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --card-height-rank1: 88px;
+  --card-height-rank2: 72px;
+  --card-height-rank3: 64px;
+  --card-height-standard: 56px;
+  --anim-glow-pulse: 2500ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-family);
+  background-color: var(--color-primary);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+@keyframes glow-gold {
+  0%, 100% { box-shadow: -4px 0 16px 2px rgba(252,205,101,0.35), 0 0 24px 4px rgba(252,205,101,0.12); }
+  50% { box-shadow: -4px 0 28px 6px rgba(252,205,101,0.6), 0 0 48px 10px rgba(252,205,101,0.22); }
+}
+@keyframes glow-orange {
+  0%, 100% { box-shadow: -4px 0 14px 2px rgba(212,85,0,0.3), 0 0 20px 3px rgba(212,85,0,0.1); }
+  50% { box-shadow: -4px 0 24px 5px rgba(212,85,0,0.5), 0 0 38px 8px rgba(212,85,0,0.18); }
+}
+@keyframes glow-amber {
+  0%, 100% { box-shadow: -4px 0 12px 2px rgba(255,128,43,0.25), 0 0 16px 3px rgba(255,128,43,0.08); }
+  50% { box-shadow: -4px 0 20px 4px rgba(255,128,43,0.45), 0 0 32px 6px rgba(255,128,43,0.15); }
+}
+@keyframes chevron-pulse {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+@keyframes countdown-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.card-rank-1 { border-left: 4px solid #FCCD65; animation: glow-gold var(--anim-glow-pulse) ease-in-out infinite; }
+.card-rank-2 { border-left: 4px solid #D45500; animation: glow-orange var(--anim-glow-pulse) ease-in-out infinite; animation-delay: 0.4s; }
+.card-rank-3 { border-left: 4px solid #FF802B; animation: glow-amber var(--anim-glow-pulse) ease-in-out infinite; animation-delay: 0.8s; }
+.card-standard { border-left: 4px solid rgba(255,255,255,0.15); }
+.countdown-urgent { animation: countdown-pulse 1s ease-in-out infinite; }
+.chevron-bounce { animation: chevron-pulse 1.5s ease-in-out infinite; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-rank-1, .card-rank-2, .card-rank-3 { animation: none; }
+  .countdown-urgent, .chevron-bounce { animation: none; }
+}
+
+@media (max-width: 389px) {
+  :root {
+    --card-height-rank1: 80px;
+    --card-height-rank2: 64px;
+    --card-height-rank3: 56px;
+    --card-height-standard: 48px;
+  }
+}
